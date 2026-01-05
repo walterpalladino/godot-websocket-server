@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Godot WebSocket Client</title>
+</head>
+<body>
+    <h1>WebSocket Connection to Godot Server</h1>
+    <button onclick="connectWebSocket()">Connect</button>
+    <button onclick="sendMessage()">Send Message</button>
+    <p id="status">Status: Disconnected</p>
+    <div id="messages"></div>
+
+    <script>
+        var socket;
+        var statusElement = document.getElementById('status');
+        var messagesElement = document.getElementById('messages');
+
+        function connectWebSocket() {
+            // Use "ws://" for local testing. Use "wss://" for secure connections (required for HTTPS websites)
+            var url = "ws://127.0.0.1:8080"; 
+            var protocols = ["websocket-test", "another-protocol"]
+            statusElement.textContent = "Status: Connecting...";
+            socket = new WebSocket(url, protocols);
+
+            socket.onopen = function(event) {
+                statusElement.textContent = "Status: Connected";
+                logMessage("Connected to Godot server.");
+                console.log("Connection established. Selected protocol:", socket.protocol);
+    
+            };
+
+            socket.onmessage = function(event) {
+                logMessage("Received from Godot: " + event.data);
+            };
+
+            socket.onclose = function(event) {
+                statusElement.textContent = "Status: Disconnected";
+                logMessage("Disconnected from Godot server.");
+            };
+
+            socket.onerror = function(error) {
+                statusElement.textContent = "Status: Error";
+                console.error("WebSocket Error: ", error);
+            };
+        }
+
+        function sendMessage() {
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                var message = "Hello from HTML client!";
+                socket.send(message);
+                logMessage("Sent to Godot: " + message);
+            } else {
+                alert("WebSocket is not connected.");
+            }
+        }
+
+        function logMessage(message) {
+            var p = document.createElement('p');
+            p.textContent = message;
+            messagesElement.appendChild(p);
+        }
+    </script>
+</body>
+</html>
+

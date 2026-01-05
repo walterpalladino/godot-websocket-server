@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://62mctgmkifa3"]
+
+[ext_resource type="Script" uid="uid://d0mi3td6jf4p0" path="res://assets/websocket-server/scripts/client/websocket-client.gd" id="1_rducr"]
+
+[node name="Websocket" type="Node"]
+script = ExtResource("1_rducr")

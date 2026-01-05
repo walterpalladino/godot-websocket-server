@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=3 uid="uid://bpdrqj5xp5f2d"]
+
+[ext_resource type="Script" uid="uid://bq76c4jeh24q5" path="res://assets/websocket-server/scripts/start.gd" id="1_5hv0n"]
+[ext_resource type="PackedScene" uid="uid://62mctgmkifa3" path="res://assets/websocket-server/scenes/websocket-client-test.tscn" id="2_tab3w"]
+[ext_resource type="PackedScene" uid="uid://dldu0mynmamu7" path="res://assets/websocket-server/scenes/websocket-server-test.tscn" id="3_vkijr"]
+
+[node name="Start" type="Node"]
+script = ExtResource("1_5hv0n")
+client_scene = ExtResource("2_tab3w")
+server_scene = ExtResource("3_vkijr")
